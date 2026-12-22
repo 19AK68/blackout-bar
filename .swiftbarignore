@@ -1,0 +1,5 @@
+# Не плагіни: SwiftBar пробує запустити кожен файл у цій папці
+svitlo.conf
+README*
+LICENSE
+*.png
