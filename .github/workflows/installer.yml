@@ -22,3 +22,16 @@ jobs:
         with:
           name: BlackoutBar-unsigned
           path: BlackoutBar.pkg
+  # Файл, який люди качають зі сторінки: чи пропускає його macOS і чи ставиться таймер.
+  published:
+    runs-on: macos-15-intel
+    timeout-minutes: 10
+    steps:
+      - run: |
+          curl -fsSL -o BlackoutBar.pkg https://github.com/${{ github.repository }}/releases/latest/download/BlackoutBar.pkg
+          xcrun stapler validate BlackoutBar.pkg
+          spctl --assess --type install --verbose=2 BlackoutBar.pkg
+          sudo installer -pkg BlackoutBar.pkg -target /
+          sleep 5
+          pgrep -x SwiftBar
+          ~/SwiftBar/svitlo.1m.sh | grep 'Вибери регіон і групу'
