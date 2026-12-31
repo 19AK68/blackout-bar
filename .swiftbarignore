@@ -3,3 +3,5 @@ svitlo.conf
 README*
 LICENSE
 *.png
+install.sh
+packaging
