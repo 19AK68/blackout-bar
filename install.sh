@@ -59,7 +59,7 @@ choose_python() {
   fi
   PYTHON="$PY_DIR/python/bin/python3"
   if "$PYTHON" -c 'import zoneinfo' >/dev/null 2>&1 </dev/null; then return; fi
-  case "$HOME" in *[[:space:]]*) die "у шляху до домашньої папки є пробіл, постав інструменти Apple: xcode-select --install";; esac
+  case "$HOME" in *[[:space:]]*) die "у шляху до домашньої папки є пробіл, тому Python не встановити. Виконай xcode-select --install і спробуй ще раз";; esac
   say "Завантажую Python…"
   local arch=x86_64 sha="$PY_SHA_INTEL"
   if [ "$(sysctl -n hw.optional.arm64 2>/dev/null || true)" = 1 ]; then arch=aarch64 sha="$PY_SHA_ARM"; fi

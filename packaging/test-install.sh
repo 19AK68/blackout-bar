@@ -49,4 +49,7 @@ sudo installer -pkg BlackoutBar.pkg -target / || { sudo tail -40 /var/log/instal
 check wait_for pgrep -x SwiftBar
 check [ "$(stat -f %Su ~/SwiftBar/svitlo.1m.sh)" = "$(id -un)" ]
 check wait_for pgrep -f 'osascript.*Вибери регіон'
+pkgutil --expand BlackoutBar.pkg /tmp/expanded
+check grep -q 'hostArchitectures="arm64,x86_64"' /tmp/expanded/Distribution
+check [ -s /tmp/expanded/Resources/welcome.html ]
 reset

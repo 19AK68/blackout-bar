@@ -5,3 +5,4 @@ LICENSE
 *.png
 install.sh
 packaging
+docs
