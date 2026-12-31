@@ -1,0 +1,12 @@
+#!/bin/bash
+# Installer запускає це від root, а таймер ставиться для людини, яка зараз за Mac.
+set -euo pipefail
+user="$(stat -f %Su /dev/console)"
+if [ "$user" = root ] || [ "$user" = _mbsetupuser ]; then echo "Ніхто не ввійшов у систему" >&2; exit 1; fi
+uid="$(id -u "$user")"
+script="$(mktemp /tmp/blackout-bar.XXXXXX)"
+trap 'rm -f "$script"' EXIT
+cat "$(dirname "$0")/install.sh" >"$script"
+chmod 644 "$script"
+cd /
+launchctl asuser "$uid" sudo -u "$user" -H /bin/bash "$script"
